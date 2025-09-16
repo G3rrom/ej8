@@ -1,0 +1,361 @@
+/* Reset y configuración base */
+:root {
+  --color-primary: #1a1a2e;
+  --color-secondary: #16213e;
+  --color-accent: #0f3460;
+  --color-highlight: #e94560;
+  --color-light: #f5f5f5;
+  --color-gray: #cccccc;
+  --color-dark-gray: #666666;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-success: #27ae60;
+  --color-warning: #f39c12;
+  --color-danger: #e74c3c;
+  --font-pixel: "VT323", monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-pixel);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  color: var(--color-white);
+  min-height: 100vh;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Contenedor principal */
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--color-light);
+  border: 3px solid var(--color-black);
+  box-shadow: 8px 8px 0 var(--color-accent);
+  border-radius: 10px;
+}
+
+/* Header */
+.header {
+  margin-bottom: 2rem;
+  background: linear-gradient(45deg, var(--color-accent), var(--color-highlight));
+  border: 3px solid var(--color-black);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.titulo-principal {
+  font-size: 3rem;
+  font-weight: normal;
+  color: var(--color-white);
+  text-shadow: 3px 3px 0 var(--color-black);
+  margin-bottom: 0.5rem;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.subtitulo {
+  font-size: 1.5rem;
+  color: var(--color-light);
+  text-shadow: 2px 2px 0 var(--color-black);
+}
+
+/* Formulario */
+form {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: var(--color-gray);
+  border: 3px solid var(--color-black);
+  border-radius: 8px;
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+form h3 {
+  color: var(--color-black);
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  text-shadow: 1px 1px 0 var(--color-white);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
+  border: 2px solid var(--color-black);
+  border-radius: 5px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-highlight);
+  box-shadow: 0 0 10px rgba(233, 69, 96, 0.3);
+}
+
+.acciones-form {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Filtros */
+.filtros {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background-color: var(--color-dark-gray);
+  border: 2px solid var(--color-black);
+  border-radius: 8px;
+}
+
+.filtros h3 {
+  color: var(--color-white);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.filtros-botones {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--color-light);
+  border: 2px solid var(--color-black);
+  border-radius: 5px;
+  cursor: pointer;
+  color: var(--color-black);
+  transition: all 0.2s ease;
+}
+
+.filtro-btn:hover {
+  background-color: var(--color-highlight);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.filtro-btn.active {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Botones */
+button {
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
+  padding: 0.8rem 1.5rem;
+  background-color: var(--color-light);
+  border: 2px solid var(--color-black);
+  border-radius: 5px;
+  cursor: pointer;
+  color: var(--color-black);
+  box-shadow: 3px 3px 0 var(--color-black);
+  transition: all 0.1s ease-out;
+}
+
+button:hover {
+  background-color: var(--color-highlight);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 var(--color-black);
+}
+
+button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+#btnCancelar {
+  background-color: var(--color-warning);
+  color: var(--color-white);
+}
+
+/* Títulos de sección */
+.cartelera-titulo {
+  margin-bottom: 1.5rem;
+}
+
+.cartelera-titulo h3 {
+  font-size: 2rem;
+  color: var(--color-black);
+  text-shadow: 2px 2px 0 var(--color-white);
+  background: linear-gradient(45deg, var(--color-gray), var(--color-light));
+  padding: 1rem;
+  border: 2px solid var(--color-black);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--color-black);
+}
+
+/* Películas */
+.pelicula {
+  padding: 1.5rem;
+  background-color: var(--color-white);
+  border: 3px solid var(--color-black);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  box-shadow: 5px 5px 0 var(--color-accent);
+  transition: transform 0.2s ease;
+}
+
+.pelicula:hover {
+  transform: translateY(-3px);
+  box-shadow: 8px 8px 0 var(--color-accent);
+}
+
+.pelicula-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px dashed var(--color-black);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.titulo-pelicula {
+  font-size: 1.8rem;
+  color: var(--color-black);
+  text-shadow: 1px 1px 0 var(--color-gray);
+  margin: 0;
+}
+
+.estado-pelicula {
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 2px solid var(--color-black);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.estado-pelicula.en-cartelera {
+  background-color: var(--color-success);
+  color: var(--color-white);
+}
+
+.estado-pelicula.próximamente {
+  background-color: var(--color-warning);
+  color: var(--color-white);
+}
+
+.estado-pelicula.retirada {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+}
+
+.pelicula-info {
+  margin-bottom: 1rem;
+}
+
+.pelicula-info p {
+  color: var(--color-black);
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.pelicula-acciones {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  border-top: 2px dashed var(--color-black);
+  padding-top: 1rem;
+}
+
+.pelicula-acciones button {
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  flex: 1;
+  min-width: 120px;
+}
+
+.btn-editar {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.btn-estado {
+  background-color: var(--color-warning);
+  color: var(--color-white);
+}
+
+.btn-eliminar {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+}
+
+/* Mensajes */
+.mensaje-vacio,
+.mensaje-error {
+  color: var(--color-white);
+  font-size: 1.5rem;
+  background: linear-gradient(45deg, var(--color-accent), var(--color-highlight));
+  padding: 2rem;
+  border: 3px solid var(--color-black);
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 var(--color-black);
+  text-shadow: 2px 2px 0 var(--color-black);
+}
+
+.mensaje-error {
+  background: linear-gradient(45deg, var(--color-danger), #c0392b);
+}
+
+/* Animaciones */
+@keyframes glow {
+  from {
+    text-shadow: 3px 3px 0 var(--color-black), 0 0 10px var(--color-highlight);
+  }
+  to {
+    text-shadow: 3px 3px 0 var(--color-black), 0 0 20px var(--color-highlight), 0 0 30px var(--color-highlight);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  .titulo-principal {
+    font-size: 2rem;
+  }
+
+  .pelicula-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .pelicula-acciones {
+    flex-direction: column;
+  }
+
+  .filtros-botones {
+    flex-direction: column;
+  }
+
+  .acciones-form {
+    flex-direction: column;
+  }
+}
